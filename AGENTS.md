@@ -106,15 +106,13 @@ rerun them.
 
 ## Verify after changes
 
-1. `uvx ruff check --line-length 120 scripts`.
-2. Model changes: `uv run scripts/check_step.py` passes (each part within 1% volume and 0.6 mm at
-   p95), and `scripts/export.py` for both grips and both hands and for Mico, Quark and Slap passes
-   `scripts/check_stl.py`.
-3. Model changes: rerun `docs/illustrations/render.sh`.
-4. Measuring page or model changes: `scripts/fetch_openscad_wasm.py`, `mdbook serve docs`, load
-   the measuring page, place all points, download the zip, confirm no console errors and that its
-   STLs pass `scripts/check_stl.py`.
-5. `mdbook build docs`.
+- Every change: `uvx ruff check --line-length 120 scripts` and `mdbook build docs`.
+- Model changes: `uv run scripts/check_step.py` passes (each part within 1% volume and 0.6 mm at
+  p95), `scripts/export.py` for both grips and both hands and for Mico, Quark and Slap passes
+  `scripts/check_stl.py`, and `docs/illustrations/render.sh` reruns.
+- Measuring page or model changes: `scripts/fetch_openscad_wasm.py`, `mdbook serve docs`, load
+  the measuring page, place all points, download the zip, confirm no console errors and that its
+  STLs pass `scripts/check_stl.py`.
 
 Digital checks do not validate fit, strength or comfort; report the test print as pending.
 
