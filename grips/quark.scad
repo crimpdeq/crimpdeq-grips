@@ -2,11 +2,11 @@
 // on its finger stops.
 //
 // A profile extruded Length long: two solid long arms (deep pinches) and two hollow short arms with
-// round heads (shallow pinches) on either side of a hexagonal hub, with a stop lug on each side
-// whose flat ledge stops the fingers on the long arms. The long arms resist flexing under a wide
-// pinch, but remain separate for a one-arm pinch. Pinch both arms from outside (wide) or one arm
-// with the thumb in the gap (narrow). The cord runs through the heads' cells
-// and stays there for all four pinches.
+// round heads (shallow pinches) on either side of a hub, with a stop lug on each side whose flat
+// ledge stops the fingers on the long arms. The long arms run on as solid columns through the hub
+// down to the heads, so a wide pinch tilts them less. Pinch both arms of a side from outside
+// (wide) or one arm with the thumb in the gap (narrow). The cord runs through the heads' cells and
+// stays there for all four pinches.
 //
 // The profile is drawn in (X, Y), symmetric about X = 0, long arms toward +Y; the floor of the gap
 // between the long arms is at Y = 0; the heads are 90 mm across.
@@ -39,11 +39,10 @@ ARM_ROOT_W = 20.5; // long arms, at the stop ledge: their outer faces flare towa
 HUB_H = 25.4; // between the floors of the two gaps
 LEDGE_Y = -4; // the stop ledge facing the long arms
 STOP_TOP = -16.5; // where the lug's outer face meets its slope up to the neck
-STOP_X = 48; // the lugs' outer faces
+STOP_X = Gap / 2 + 32; // the lugs' outer faces
 NECK = [Gap / 2 + HEAD_D - 4.5, -HUB_H + 2.4]; // the waist between a head and its lug
 HEAD_C = [Gap / 2 + HEAD_D / 2, -HUB_H - Shallow + HEAD_D / 2];
 TIP_C = [Gap / 2 + ARM_W / 2, Deep - ARM_W / 2];
-HEX_V = [Gap / 2 + 10.8, -0.43 * HUB_H]; // the hub cell's side vertex, where three webs meet
 CONVEX_R = 1.5; // rounds of the outline's corners
 CONCAVE_R = 3;
 CELL_R = 2; // rounds of the cells' corners
@@ -99,23 +98,14 @@ module outline2d() {
   round2d(-CONCAVE_R) round2d(CONVEX_R) for (m = [0, 1]) mirror([m, 0]) half_outline2d();
 }
 
-// A web WALL thick from p to q.
-module web2d(p, q) {
-  hull() for (c = [p, q]) translate(c) circle(WALL / 2);
-}
-
-// The hollows: the hub cell, a cell in each head (the cord's) and one in each long arm with its
-// stop lug, split by three webs from each of the hub cell's side vertices.
+// The hollows: the hub cell between the columns, as wide as the gaps, and a cell in each head (the
+// cord's), WALL below the level of the hub's underside.
 module cells2d() {
-  round2d(CELL_R) difference() {
+  round2d(CELL_R) intersection() {
     offset(-WALL) outline2d();
-    // Stop the long-arm cells at the ledge; solid arms resist the bending of a wide pinch.
-    // The hub and head cells remain open for the cord and to save weight.
-    translate([-STOP_X - 1, LEDGE_Y + 1]) square([2 * (STOP_X + 1), Deep + ARM_W]);
-    for (m = [0, 1]) mirror([m, 0]) {
-      web2d([Gap / 2 + WALL / 2, -HUB_H + WALL / 2], HEX_V);
-      web2d(HEX_V, [Gap / 2 + WALL / 2, -WALL / 2]);
-      web2d(HEX_V, NECK - [WALL / 2, 0]);
+    union() {
+      translate([-Gap / 2, -HUB_H]) square([Gap, HUB_H]);
+      translate([-STOP_X, -HUB_H - Shallow]) square([2 * STOP_X, Shallow - WALL]);
     }
   }
 }

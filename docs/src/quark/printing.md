@@ -1,6 +1,6 @@
 # Printing
 
-Print Quark in PETG (HF) with these settings. The solid-arm revision has not been test-printed yet.
+Print Quark in PETG (HF) with these settings. This revision has not been test-printed yet.
 
 | Setting | Value |
 |---|---|
@@ -11,8 +11,8 @@ Print Quark in PETG (HF) with these settings. The solid-arm revision has not bee
 | Supports | None |
 | Brim | 5 mm |
 
-The hollow hub and head walls are 3 mm thick, so 5 walls print them solid. The long arms now
-have solid cross-sections in the model and receive the selected infill between their perimeters;
+The walls of the hub and the heads are 3 mm thick, so 5 walls print them solid. The long arms, the
+columns below them and the stop lugs are solid in the model and get the infill between their walls;
 do not use zero infill.
 
 The STL is already in its print pose: standing on an end face, 115 mm tall, the profile flat on the
