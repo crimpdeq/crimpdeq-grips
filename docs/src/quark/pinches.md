@@ -13,9 +13,10 @@ on the long arms.
 | Shallow wide | Both heads from outside | 90 mm | |
 | Shallow narrow | One head, the thumb in the gap | 29 mm | 30 mm to the gap's floor |
 
-The long arms widen toward their tips. Unlike the hollow hub and cord heads, the long arms are
-solid to reduce flex during the deep wide pinch. They are still separate: for a deep narrow pinch,
-put the thumb between the arms and hold just one ear.
+The long arms widen toward their tips. They are solid, but the hub below them is
+hollow, and most of the flex of a deep wide pinch is there: the arms tilt toward each other rather
+than bend, and more infill barely changes it. For a deep narrow pinch, put the thumb between the
+arms and hold just one.
 
 For more traction on the deep wide pinch, try adhesive-backed fine grip tape (around 120–180 grit)
 on the two long arms' outer faces. Cut strips to fit the straight faces, leaving the rounded tips,
