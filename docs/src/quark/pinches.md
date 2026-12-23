@@ -13,10 +13,9 @@ on the long arms.
 | Shallow wide | Both heads from outside | 90 mm | |
 | Shallow narrow | One head, the thumb in the gap | 29 mm | 30 mm to the gap's floor |
 
-The long arms widen toward their tips. They are solid, but the hub below them is
-hollow, and most of the flex of a deep wide pinch is there: the arms tilt toward each other rather
-than bend, and more infill barely changes it. For a deep narrow pinch, put the thumb between the
-arms and hold just one.
+The long arms widen toward their tips. To tilt less toward each other in a deep wide
+pinch, they run on as solid columns through the hub down to the cord heads. For a deep narrow
+pinch, put the thumb between the arms and hold just one.
 
 For more traction on the deep wide pinch, try adhesive-backed fine grip tape (around 120–180 grit)
 on the two long arms' outer faces. Cut strips to fit the straight faces, leaving the rounded tips,
@@ -30,7 +29,7 @@ The cord runs through the cells of both heads and stays there for all four pinch
 1.6 m of 5 mm rated accessory cord: thread it through both heads and knot its two sides together
 below the block. The cord bends over the ends of the head cells, whose edges are rounded.
 
-The solid-arm revision and grip tape have not been test-printed or load-tested. Build up the load
+This revision and grip tape have not been test-printed or load-tested. Build up the load
 gradually, and replace the block if it whitens or cracks, above all at the arm roots and ends of
 the heads. Check whether either arm visibly deflects before using heavier loads.
 
