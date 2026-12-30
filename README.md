@@ -36,4 +36,17 @@ Mico, Quark and Slap are single printed parts hung from a cord:
 
 Photon and Spark are based on [OpenGrips](https://github.com/opengrips/Open_Grips) and
 [Jared-Is-Coding's fork](https://github.com/Jared-Is-Coding/Open_Grips), whose Prometheus v43 and
-Sisyphus v27 STEP files the models rebuild. Released under [CC0](LICENSE).
+Sisyphus v27 STEP files the models rebuild.
+
+## Licenses
+
+The existing models and exports remain [CC0](LICENSE-CC0).
+Only new original hardware contributions use the
+[Crimpdeq Non-Commercial Hardware License 1.0](LICENSE).
+See the [licensing history](NOTICE). The bundled Inter font keeps its
+[SIL Open Font License](grips/fonts/Inter-LICENSE.txt).
+
+New original Crimpdeq documentation and illustrations are licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit Crimpdeq, indicate changes and share
+adaptations under the same license for non-commercial use. Third-party
+material retains its own terms.

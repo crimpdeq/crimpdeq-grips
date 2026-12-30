@@ -35,7 +35,7 @@ jobs:
                   python3 scripts/check_stl.py "$NAME"/*.stl
 
             - name: Zip the STLs
-              run: zip -r "$NAME.zip" "$NAME"
+              run: zip -r "$NAME.zip" "$NAME" LICENSE LICENSE-CC0 NOTICE
 
             - name: Install Bambu Studio
               uses: ./.github/actions/setup-bambu-studio
@@ -103,12 +103,19 @@ jobs:
         permissions:
             contents: write
         steps:
+            - uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+
             - name: Download the release files
               uses: actions/download-artifact@v7
               with:
                   pattern: crimpdeq-grips-*
                   path: release-assets
                   merge-multiple: true
+
+            - name: Include license notices
+              run: cp LICENSE LICENSE-CC0 NOTICE release-assets/
 
             - name: Verify release assets exist
               run: |
