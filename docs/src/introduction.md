@@ -38,7 +38,18 @@ To fit the grips to your own hand, download the parts from the [measuring page](
 
 Photon and Spark build on [OpenGrips](https://github.com/opengrips/Open_Grips) and on
 [Jared-Is-Coding's fork](https://github.com/Jared-Is-Coding/Open_Grips), whose Prometheus v43 and
-Sisyphus v27 STEP files the OpenSCAD models rebuild as Photon and Spark. Like them, this project is
-released under CC0.
+Sisyphus v27 STEP files the OpenSCAD models rebuild as Photon and Spark.
 
 All illustrations are rendered from the OpenSCAD models, so they match the exported parts.
+
+## Licenses
+
+The existing models and exports remain [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+Only new original hardware contributions use the
+[Crimpdeq Non-Commercial Hardware License 1.0](https://github.com/crimpdeq/crimpdeq-grips/blob/main/LICENSE).
+See the [licensing history](https://github.com/crimpdeq/crimpdeq-grips/blob/main/NOTICE).
+
+New original Crimpdeq documentation and illustrations are licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit Crimpdeq, indicate changes and share
+adaptations under the same license for non-commercial use. Third-party
+material retains its own terms.
