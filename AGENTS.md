@@ -33,6 +33,9 @@ rerun them.
 - `scripts/check_step.py`: compares every part with its STEP solid (`uv run`, inline dependencies;
   reads the STEP files from git history at `STEP_COMMIT` and tessellates them with OCP).
 - `scripts/check_stl.py`: each exported STL is one closed body resting on z = 0 (stdlib only).
+- `scripts/select_checks.py`: the models whose exports and STEP comparison CI runs for a change
+  (stdlib only). It assumes each model reads only itself, `common.scad` and `fonts/`; update it if
+  one model ever uses another.
 - `scripts/export_bambu_project.py`: the Bambu Lab A1 project of one grip and hand, or of Mico,
   Quark or Slap, from its STLs (stdlib plus the Bambu Studio CLI); lays the parts out itself, slices to check.
 - `scripts/fetch_openscad_wasm.py`: the pinned official WebAssembly OpenSCAD (sha256-checked) into
@@ -51,8 +54,9 @@ rerun them.
   introduction (`illustrations/grips.scad`, orthographic: in perspective the off-axis names
   lean), and `src/mico/images/mico.png`, `src/quark/images/quark.png` and `src/slap/images/slap.png`
   (`illustrations/grip.scad` turns a one-piece STL by `turn`); rerun it when a model changes.
-- `.github/workflows/`: `ci.yml` runs the checks below on pull requests and, on pushes to `main`
-  that pass them, deploys `docs/book/` to the Cloudflare Pages project `crimpdeq-grips`
+- `.github/workflows/`: `ci.yml` runs the checks below on pull requests (exports and STEP
+  comparison only of the models `select_checks.py` selects) and, on pushes to `main` that pass
+  them for every model, deploys `docs/book/` to the Cloudflare Pages project `crimpdeq-grips`
   (grips.crimpdeq.com, org secret `CLOUDFLARE_API_TOKEN`); `release.yml` exports
   both grips for both hands and attaches one zip of STLs and one 3MF project per grip and hand to
   the release, plus `crimpdeq-grips-<model>.stl` and `crimpdeq-grips-<model>.3mf` of Mico,
@@ -107,9 +111,11 @@ rerun them.
 ## Verify after changes
 
 - Every change: `uvx ruff check --line-length 120 scripts` and `mdbook build docs`.
-- Model changes: `uv run scripts/check_step.py` passes (each part within 1% volume and 0.6 mm at
-  p95), `scripts/export.py` for both grips and both hands and for Mico, Quark and Slap passes
-  `scripts/check_stl.py`, and `docs/illustrations/render.sh` reruns.
+- Model changes: `scripts/export.py` for each changed model (Photon and Spark: both hands) passes
+  `scripts/check_stl.py`, `uv run scripts/check_step.py photon` or `spark` passes if that grip
+  changed (each part within 1% volume and 0.6 mm at p95), and `docs/illustrations/render.sh`
+  reruns. Changes to `common.scad`, `fonts/`, the OpenSCAD version or the export and check scripts
+  count as a change to every model.
 - Measuring page or model changes: `scripts/fetch_openscad_wasm.py`, `mdbook serve docs`, load
   the measuring page, place all points, download the zip, confirm no console errors and that its
   STLs pass `scripts/check_stl.py`.
