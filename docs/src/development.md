@@ -116,10 +116,13 @@ bar.
 
 ## Checks
 
-CI runs these on every pull request:
+CI runs these on every pull request. The exports and the STEP comparison cover only the models the
+pull request changes (`scripts/select_checks.py`), or all of them if it changes anything they share,
+such as `grips/common.scad` or the scripts; pushes to `main` always cover all.
 
-- `uv run scripts/check_step.py` exports each part at the STEP's own values and compares it with
-  the STEP solid, read from git history (needs a full clone) and tessellated with OpenCascade.
+- `uv run scripts/check_step.py` (Photon and Spark) exports each part at the STEP's own values and
+  compares it with the STEP solid, read from git history (needs a full clone) and tessellated with
+  OpenCascade.
   The engravings, absent from the STEP files, are left out. Every part is within 0.5% of the STEP
   volume and within about 0.1 mm of its surface at the 95th percentile. It fails beyond 1% or 0.6 mm.
 - `python3 scripts/check_stl.py` on the exports of both grips for both hands and of Mico, Quark and Slap:

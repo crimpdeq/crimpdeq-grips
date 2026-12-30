@@ -14,6 +14,26 @@ concurrency:
     cancel-in-progress: true
 
 jobs:
+    select:
+        name: Select models
+        runs-on: ubuntu-latest
+        outputs:
+            grips: ${{ steps.select.outputs.grips }}
+            one_piece: ${{ steps.select.outputs.one_piece }}
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v6
+              with:
+                  # On a pull request HEAD merges it into the base branch: HEAD^1 is that base.
+                  fetch-depth: 2
+            - name: Select the models the change affects
+              id: select
+              # Explicit bash sets pipefail, so a failed selection fails the step.
+              shell: bash
+              run: >
+                  python3 scripts/select_checks.py ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+                  | tee -a "$GITHUB_OUTPUT"
+
     lint:
         name: Lint scripts
         runs-on: ubuntu-latest
@@ -27,11 +47,13 @@ jobs:
 
     export:
         name: Export ${{ matrix.grip }} (${{ matrix.hand }} hand)
+        needs: select
+        if: needs.select.outputs.grips != '[]'
         runs-on: ubuntu-latest
         strategy:
             fail-fast: false
             matrix:
-                grip: [photon, spark]
+                grip: ${{ fromJSON(needs.select.outputs.grips) }}
                 hand: [left, right]
         steps:
             - name: Checkout
@@ -45,11 +67,13 @@ jobs:
 
     export-one-piece:
         name: Export ${{ matrix.model }}
+        needs: select
+        if: needs.select.outputs.one_piece != '[]'
         runs-on: ubuntu-latest
         strategy:
             fail-fast: false
             matrix:
-                model: [mico, quark, slap]
+                model: ${{ fromJSON(needs.select.outputs.one_piece) }}
         steps:
             - name: Checkout
               uses: actions/checkout@v6
@@ -62,6 +86,8 @@ jobs:
 
     step:
         name: Compare with the STEP files
+        needs: select
+        if: needs.select.outputs.grips != '[]'
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
@@ -74,7 +100,7 @@ jobs:
             - name: Install uv
               uses: astral-sh/setup-uv@v7
             - name: Run check_step.py
-              run: uv run scripts/check_step.py
+              run: uv run scripts/check_step.py ${{ join(fromJSON(needs.select.outputs.grips), ' ') }}
 
     book:
         name: Build book
@@ -97,6 +123,18 @@ jobs:
                   name: book
                   path: docs/book
                   if-no-files-found: error
+
+    # One check whose name does not depend on the models selected, for branch protection to require.
+    # A failed selection skips the jobs that need it, so it has to fail here too.
+    passed:
+        name: Checks passed
+        if: always()
+        needs: [select, lint, export, export-one-piece, step, book]
+        runs-on: ubuntu-latest
+        steps:
+            - name: Fail unless every check passed or was not needed
+              if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+              run: exit 1
 
     # The site serves the models to the measuring page: publish only commits that pass every check.
     deploy:
